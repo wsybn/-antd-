@@ -1,0 +1,100 @@
+/* Docs 页：Props 表格（ArgTypes）仿 Ant Design Table 风格 */
+
+:root {
+  --cs-ant-border: #f0f0f0;
+  --cs-ant-head-bg: #fafafa;
+  --cs-ant-text: rgba(0, 0, 0, 0.88);
+  --cs-ant-text-secondary: rgba(0, 0, 0, 0.45);
+  --cs-ant-primary: #1677ff;
+}
+
+.sbdocs-wrapper .docblock-argstable {
+  table-layout: fixed;
+  width: 100%;
+  border: 1px solid var(--cs-ant-border) !important;
+  border-radius: 8px;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+  color: var(--cs-ant-text);
+}
+
+.sbdocs-wrapper .docblock-argstable-head th {
+  vertical-align: middle !important;
+  padding: 12px 16px !important;
+  font-weight: 500 !important;
+  text-align: left;
+  background: var(--cs-ant-head-bg) !important;
+  border-bottom: 1px solid var(--cs-ant-border) !important;
+  color: var(--cs-ant-text) !important;
+}
+
+.sbdocs-wrapper .docblock-argstable-head th span {
+  color: inherit;
+}
+
+.sbdocs-wrapper .docblock-argstable-body td {
+  vertical-align: top !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--cs-ant-border) !important;
+  background: #fff !important;
+  word-break: break-word;
+}
+
+.sbdocs-wrapper .docblock-argstable-body tr:last-child td {
+  border-bottom: none !important;
+}
+
+.sbdocs-wrapper .docblock-argstable-body tr:hover td {
+  background: #fafafa !important;
+}
+
+.sbdocs-wrapper .docblock-argstable td code {
+  word-break: break-all;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--cs-ant-border);
+  color: var(--cs-ant-text);
+}
+
+/* 类型/描述列次要文字 */
+.sbdocs-wrapper .docblock-argstable-body td .sbdocs-p,
+.sbdocs-wrapper .docblock-argstable-body td p {
+  margin: 0;
+  color: var(--cs-ant-text-secondary);
+  font-size: 13px;
+  line-height: 1.5715;
+}
+
+/* Markdown 文档中的表格（若有） */
+.sbdocs-wrapper .sbdocs-content table:not(.docblock-argstable) {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--cs-ant-border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.sbdocs-wrapper .sbdocs-content table:not(.docblock-argstable) th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 500;
+  background: var(--cs-ant-head-bg);
+  border-bottom: 1px solid var(--cs-ant-border);
+}
+
+.sbdocs-wrapper .sbdocs-content table:not(.docblock-argstable) td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--cs-ant-border);
+  vertical-align: top;
+}
+
+.sbdocs-wrapper .sbdocs-content table:not(.docblock-argstable) tr:last-child td {
+  border-bottom: none;
+}

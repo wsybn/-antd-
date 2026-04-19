@@ -1,0 +1,103 @@
+@import "../../styles/variables";
+
+.comstorage-tabs {
+  margin-bottom: $spacer;
+
+  .tabs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tabs-tab {
+    cursor: pointer;
+    user-select: none;
+    transition: $menu-transition;
+
+    &.is-disabled {
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+  }
+
+  .tabs-content {
+    min-height: 1em;
+    color: $body-color;
+  }
+}
+
+.tabs-line {
+  .tabs-nav {
+    border-bottom: $nav-tabs-border-width solid $nav-tabs-border-color;
+    gap: $nav-link-padding-x * 1.5;
+  }
+
+  .tabs-tab {
+    padding: $nav-link-padding-y 0.125rem;
+    margin-bottom: -$nav-tabs-border-width;
+    color: $gray-600;
+    border-bottom: $menu-item-active-border-width solid transparent;
+
+    &:not(.is-disabled):not(.is-active):hover {
+      color: $nav-tabs-link-hover-color;
+    }
+
+    &.is-active {
+      color: $nav-tabs-link-active-color;
+      border-bottom-color: $menu-item-active-color;
+    }
+
+    &.is-disabled {
+      color: $nav-link-disabled-color;
+    }
+  }
+
+  .tabs-content {
+    padding-top: $nav-tabs-content-margin;
+  }
+}
+
+.tabs-card {
+  .tabs-nav {
+    gap: 0;
+    border-bottom: $nav-tabs-border-width solid $nav-tabs-border-color;
+  }
+
+  .tabs-tab {
+    padding: $nav-link-padding-y $nav-link-padding-x;
+    margin-bottom: -$nav-tabs-border-width;
+    color: $body-color;
+    background: transparent;
+    border: $nav-tabs-border-width solid transparent;
+    border-bottom: none;
+    border-radius: $nav-tabs-border-radius $nav-tabs-border-radius 0 0;
+
+    &:not(.is-disabled):not(.is-active):hover {
+      color: $nav-tabs-link-hover-color;
+    }
+
+    &.is-active {
+      color: $nav-tabs-link-active-color;
+      background: $nav-tabs-link-active-bg;
+      border-color: $nav-tabs-border-color;
+      border-bottom: $nav-tabs-border-width solid $nav-tabs-link-active-bg;
+      position: relative;
+      z-index: 1;
+    }
+
+    &.is-disabled {
+      color: $gray-500;
+    }
+  }
+
+  .tabs-content {
+    margin-top: -$nav-tabs-border-width;
+    border: $nav-tabs-border-width solid $nav-tabs-border-color;
+    border-radius: 0 $nav-tabs-border-radius $nav-tabs-border-radius $nav-tabs-border-radius;
+    padding: $nav-tabs-content-margin;
+    background: $nav-tabs-link-active-bg;
+  }
+}

@@ -1,0 +1,1 @@
+{"version":3,"file":"dragger.d.ts","sourceRoot":"","sources":["../../../src/components/Upload/dragger.tsx"],"names":[],"mappings":"AAAA,OAAc,EAAuB,EAAE,EAAE,SAAS,EAAE,MAAM,OAAO,CAAC;AAGlE,UAAU,YAAY;IACpB,MAAM,CAAC,EAAE,CAAC,KAAK,EAAE,QAAQ,KAAK,IAAI,CAAC;IACnC,QAAQ,CAAC,EAAE,SAAS,CAAC;CACtB;AAED,eAAO,MAAM,OAAO,EAAE,EAAE,CAAC,YAAY,CAiCpC,CAAC;AACF,eAAe,OAAO,CAAC"}
