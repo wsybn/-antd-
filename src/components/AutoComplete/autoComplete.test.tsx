@@ -1,6 +1,6 @@
 import React from 'react'
 import { config } from 'react-transition-group'
-import { render, RenderResult, fireEvent, waitFor } from '@testing-library/react'
+import { render, fireEvent, waitFor, screen } from '@testing-library/react'
 import { AutoComplete, AutoCompleteProps, DataSourceType } from '.'
 
 config.disabled = true
@@ -32,36 +32,31 @@ const testPropsWithCustomRender: AutoCompleteProps = {
   renderOption
 }
 
-let wrapper: RenderResult, inputNode: HTMLInputElement
+const setup = () => {
+  render(<AutoComplete {...testProps}/>)
+  return screen.getByPlaceholderText('auto-complete') as HTMLInputElement
+}
 
 describe('test AutoComplete component', () => {
-  beforeEach(() => {
-    wrapper = render(<AutoComplete {...testProps}/>)
-    inputNode = wrapper.getByPlaceholderText('auto-complete') as HTMLInputElement
-  })
   it('test basic AutoComplete behavior', async () => {
+    const inputNode = setup()
     // input change
     fireEvent.change(inputNode, {target: { value: 'a'}})
-    await waitFor(() => {
-      expect(wrapper.queryByText('ab')).toBeInTheDocument()
-    })
-    // should have two suggestion items
-    expect(wrapper.container.querySelectorAll('.suggestion-item').length).toEqual(2)
+    expect(await screen.findByText('ab')).toBeInTheDocument()
+    expect(screen.getByText('abc')).toBeInTheDocument()
     //click the first item
-    fireEvent.click(wrapper.getByText('ab'))
+    fireEvent.click(screen.getByText('ab'))
     expect(testProps.onSelect).toHaveBeenCalledWith({value: 'ab', number: 11})
-    expect(wrapper.queryByText('ab')).not.toBeInTheDocument()
+    expect(screen.queryByText('ab')).not.toBeInTheDocument()
     //fill the input
     expect(inputNode.value).toBe('ab')
   })
   it('should provide keyboard support', async () => {
+    const inputNode = setup()
     // input change
     fireEvent.change(inputNode, {target: { value: 'a'}})
-    await waitFor(() => {
-      expect(wrapper.queryByText('ab')).toBeInTheDocument()
-    })
-    const firstResult = wrapper.queryByText('ab')
-    const secondResult = wrapper.queryByText('abc')
+    const firstResult = await screen.findByText('ab')
+    const secondResult = screen.getByText('abc')
 
     // arrow down
     fireEvent.keyDown(inputNode, { keyCode: 40 })
@@ -75,24 +70,21 @@ describe('test AutoComplete component', () => {
     // press enter
     fireEvent.keyDown(inputNode, { keyCode: 13 })
     expect(testProps.onSelect).toHaveBeenCalledWith({value: 'ab', number: 11})
-    expect(wrapper.queryByText('ab')).not.toBeInTheDocument()
+    expect(screen.queryByText('ab')).not.toBeInTheDocument()
   })
   it('click outside should hide the dropdown', async () => {
+    const inputNode = setup()
     // input change
     fireEvent.change(inputNode, {target: { value: 'a'}})
-    await waitFor(() => {
-      expect(wrapper.queryByText('ab')).toBeInTheDocument()
-    })
+    expect(await screen.findByText('ab')).toBeInTheDocument()
     fireEvent.click(document)
-    expect(wrapper.queryByText('ab')).not.toBeInTheDocument()
+    expect(screen.queryByText('ab')).not.toBeInTheDocument()
   })
   it('renderOption should generate the right template', async () => {
-    const wrapper = render(<AutoComplete {...testPropsWithCustomRender}/>)
-    const inputNode = wrapper.getByPlaceholderText('auto-complete-2') as HTMLInputElement
+    render(<AutoComplete {...testPropsWithCustomRender}/>)
+    const inputNode = screen.getByPlaceholderText('auto-complete-2') as HTMLInputElement
     fireEvent.change(inputNode, {target: { value: 'a'}})
-    await waitFor(() => {
-      expect(wrapper.queryByText('name: ab')).toBeInTheDocument()
-    })
+    expect(await screen.findByText('name: ab')).toBeInTheDocument()
   })
   it('async fetchSuggestions should works fine', async () => {
     const testPropsWithPromise: AutoCompleteProps = {
@@ -100,12 +92,10 @@ describe('test AutoComplete component', () => {
       fetchSuggestions: jest.fn((query) => { return Promise.resolve(testArray.filter(item => item.value.includes(query))) }),
       placeholder: 'auto-complete-3',
     }
-    const wrapper = render(<AutoComplete {...testPropsWithPromise}/>)
-    const inputNode = wrapper.getByPlaceholderText('auto-complete-3') as HTMLInputElement
+    render(<AutoComplete {...testPropsWithPromise}/>)
+    const inputNode = screen.getByPlaceholderText('auto-complete-3') as HTMLInputElement
     fireEvent.change(inputNode, {target: { value: 'a'}})
-    await waitFor(() => {
-      expect(testPropsWithPromise.fetchSuggestions).toHaveBeenCalled()
-      expect(wrapper.queryByText('ab')).toBeInTheDocument()
-    })
+    await waitFor(() => expect(testPropsWithPromise.fetchSuggestions).toHaveBeenCalled())
+    expect(await screen.findByText('ab')).toBeInTheDocument()
   })
 })

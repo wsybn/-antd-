@@ -81,11 +81,24 @@ describe("test upload component", () => {
       expect(testProps.onSuccess).toHaveBeenCalled();
     });
 
-    // 10. 断言 onSuccess 被调用，参数是 "cool" 和 testFile
-    expect(testProps.onSuccess).toHaveBeenCalledWith("cool", testFile);
+    // 10. 断言 onSuccess 第二个参数为包装后的文件对象
+    expect(testProps.onSuccess).toHaveBeenCalledWith(
+      "cool",
+      expect.objectContaining({
+        raw: testFile,
+        name: testFile.name,
+        status: "success",
+      }),
+    );
 
-    // 11. 断言 onChange 被调用，参数是 testFile
-    expect(testProps.onChange).toHaveBeenCalledWith(testFile);
+    // 11. 断言 onChange 第二个参数也是包装后的文件对象
+    expect(testProps.onChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        raw: testFile,
+        name: testFile.name,
+        status: "success",
+      }),
+    );
 
     // 下面开始测试【删除文件】功能
 
@@ -144,8 +157,15 @@ describe("test upload component", () => {
       expect(testProps.onSuccess).toHaveBeenCalled();
     });
 
-    // 11. 断言回调参数正确
-    expect(testProps.onSuccess).toHaveBeenCalledWith("cool", testFile);
+    // 11. 断言回调参数正确（第二个参数是 UploadFile）
+    expect(testProps.onSuccess).toHaveBeenCalledWith(
+      "cool",
+      expect.objectContaining({
+        raw: testFile,
+        name: testFile.name,
+        status: "success",
+      }),
+    );
   });
 
   it("upload should trigger error state and callbacks when request fails", async () => {
@@ -165,7 +185,14 @@ describe("test upload component", () => {
     await waitFor(() => {
       expect(testProps.onError).toHaveBeenCalled();
     });
-    expect(testProps.onError).toHaveBeenCalledWith(mockError, testFile);
+    expect(testProps.onError).toHaveBeenCalledWith(
+      mockError,
+      expect.objectContaining({
+        raw: testFile,
+        name: testFile.name,
+        status: "error",
+      }),
+    );
     expect(testProps.onSuccess).not.toHaveBeenCalled();
   });
 });

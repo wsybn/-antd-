@@ -24,9 +24,11 @@ import { jsx as _jsx } from "react/jsx-runtime";
 import { cloneElement, isValidElement, useRef } from 'react';
 import { CSSTransition } from 'react-transition-group';
 var Transition = function (props) {
-    var children = props.children, classNames = props.classNames, animation = props.animation, wrapper = props.wrapper, _a = props.unmountOnExit, unmountOnExit = _a === void 0 ? true : _a, _b = props.appear, appear = _b === void 0 ? true : _b, restProps = __rest(props
+    var children = props.children, classNames = props.classNames, animation = props.animation, wrapper = props.wrapper, _a = props.unmountOnExit, unmountOnExit = _a === void 0 ? true : _a, _b = props.appear, appear = _b === void 0 ? true : _b, 
+    // 必须由组件内部绑定到真实 DOM；若从外部传入并随 ...rest 覆盖 CSSTransition，会导致 nodeRef 始终为 null，动画不生效
+    _ignoredExternalNodeRef = props.nodeRef, restProps = __rest(props
     // react-transition-group 默认会回退到 findDOMNode，React 18/19 下会报错
-    , ["children", "classNames", "animation", "wrapper", "unmountOnExit", "appear"]);
+    , ["children", "classNames", "animation", "wrapper", "unmountOnExit", "appear", "nodeRef"]);
     // react-transition-group 默认会回退到 findDOMNode，React 18/19 下会报错
     var nodeRef = useRef(null);
     var childNode = wrapper

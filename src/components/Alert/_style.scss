@@ -1,3 +1,5 @@
+@use "sass:color";
+
 $alert-colors: (
   "default": $primary,
   "success": $success,
@@ -49,6 +51,6 @@ $alert-colors: (
 
 @each $color, $value in $alert-colors {
   .alert-#{$color} {
-    @include alert-style($value, darken($value, 5%), $white);
+    @include alert-style($value, color.adjust($value, $lightness: -5%), $white);
   }
 }
